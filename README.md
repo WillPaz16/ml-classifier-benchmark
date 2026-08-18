@@ -1,0 +1,49 @@
+# ML Classifier Benchmark
+
+Benchmarks nine classification algorithms on a windowed, multi-sensor motion dataset (accelerometer, gyroscope, magnetometer, and pressure readings), comparing how feature-window size (100–500 samples) and window overlap (0%, 50%) affect predictive performance for each model.
+
+Built for CSE 432 (Machine Learning), Spring 2025, Miami University.
+
+## Models compared
+
+Logistic Regression · KNN · Gaussian Naive Bayes · Decision Tree · Random Forest · AdaBoost · Gradient Boosting · XGBoost · ANN (MLP)
+
+Each model is hyperparameter-tuned via grid search, evaluated with stratified cross-validation across two train/test splits (80/20 and 70/30), and scored on accuracy, precision, recall, F1-macro, and ROC-AUC — repeated across all 10 window/overlap feature sets.
+
+## Results
+
+On the `W100_Olap0` feature set (100-sample windows, no overlap), the top performers by cross-validated accuracy were:
+
+| Model | CV Accuracy | ROC-AUC |
+|---|---|---|
+| **XGBoost** | **0.736** | **0.966** |
+| Random Forest | 0.720 | 0.961 |
+| ANN (MLP) | 0.631 | 0.937 |
+| Decision Tree | 0.589 | 0.817 |
+| Logistic Regression | 0.409 | 0.841 |
+| Naive Bayes | 0.198 | 0.694 |
+
+Ensemble/boosted tree methods (XGBoost, Random Forest) consistently outperformed linear and single-tree models across every window/overlap configuration tested. Full per-model tuning, cross-validation, and confusion-matrix results for all window sizes are in the final report notebook.
+
+## Structure
+
+```
+notebooks/
+  Will_Paz_CSE432_FinalReport.ipynb    final report: tuning, CV, and results for all 9 models
+  Will_Paz_CSE432_MidTermReport.ipynb  midterm checkpoint
+reports/                               rendered PDF/HTML versions of the above
+data/
+  Feature_W*_Olap*.csv                 extracted feature sets (window size x overlap)
+figures/confusion_matrices/            per-model confusion matrices, all configurations
+```
+
+## Running it
+
+```bash
+pip install pandas scikit-learn xgboost matplotlib seaborn
+jupyter notebook notebooks/Will_Paz_CSE432_FinalReport.ipynb
+```
+
+## Notes
+
+Built as a course final project — not a maintained package. Feature data was collected and pre-extracted as part of the course assignment.
