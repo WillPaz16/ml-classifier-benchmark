@@ -29,6 +29,8 @@ On the `W100_Olap0` feature set (100-sample windows, no overlap), the results fo
 
 XGBoost, Gradient Boosting, and Random Forest were the top three models in every window/overlap configuration tested. Full per-model tuning, cross-validation, and confusion-matrix results for all window sizes are in the final report notebook.
 
+**Note on overlap:** accuracy is higher on the 50%-overlap feature sets, but part of that gain may be leakage. Overlapping windows share raw samples, and the random train/test splits and cross-validation folds can place them on both sides. The table above uses non-overlapping windows; splitting by recording would be a stricter test.
+
 ## Structure
 
 ```
