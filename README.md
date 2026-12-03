@@ -12,18 +12,22 @@ Each model is hyperparameter-tuned via grid search, evaluated with stratified cr
 
 ## Results
 
-On the `W100_Olap0` feature set (100-sample windows, no overlap), the top performers by cross-validated accuracy were:
+On the `W100_Olap0` feature set (100-sample windows, no overlap), the results for all ten models, ranked by cross-validated accuracy (80/20 split), were:
 
 | Model | CV Accuracy | ROC-AUC |
 |---|---|---|
 | **XGBoost** | **0.736** | **0.966** |
-| Random Forest | 0.720 | 0.961 |
+| Gradient Boosting | 0.731 | 0.960 |
+| Random Forest | 0.721 | 0.961 |
+| KNN | 0.666 | 0.911 |
 | ANN (MLP) | 0.631 | 0.937 |
+| SVM | 0.631 | 0.934 |
 | Decision Tree | 0.589 | 0.817 |
 | Logistic Regression | 0.409 | 0.841 |
-| Naive Bayes | 0.198 | 0.694 |
+| AdaBoost | 0.335 | 0.822 |
+| Naive Bayes | 0.198 | 0.698 |
 
-Ensemble/boosted tree methods (XGBoost, Random Forest) consistently outperformed linear and single-tree models across every window/overlap configuration tested. Full per-model tuning, cross-validation, and confusion-matrix results for all window sizes are in the final report notebook.
+XGBoost, Gradient Boosting, and Random Forest were the top three models in every window/overlap configuration tested. Full per-model tuning, cross-validation, and confusion-matrix results for all window sizes are in the final report notebook.
 
 ## Structure
 
